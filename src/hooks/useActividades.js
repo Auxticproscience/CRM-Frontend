@@ -148,7 +148,6 @@ if (filterPropietario) {
   dateTo,
   sortKey,
   sortDir,
-  onlyGerentes,
   filterZona
 ])
   
@@ -174,7 +173,6 @@ if (filterPropietario) {
   setFilterCliente('')
   setDateFrom('')
   setDateTo('')
-  setOnlyGerentes(false)
   setPage(1)
 }
 
@@ -209,7 +207,6 @@ if (filterPropietario) {
     dateFrom, setDateFrom,
     dateTo, setDateTo,
     activeFilters, clearFilters,
-    onlyGerentes, setOnlyGerentes,
     filterZona, setFilterZona,
   }
 }

@@ -52,8 +52,6 @@ export default function GestionesView() {
           activeFilters={crm.activeFilters}
           clearFilters={crm.clearFilters}
           onChangePage={crm.setPage}
-          onlyGerentes={crm.onlyGerentes}
-          setOnlyGerentes={crm.setOnlyGerentes}
           filterZona={crm.filterZona}
           setFilterZona={crm.setFilterZona}
         />

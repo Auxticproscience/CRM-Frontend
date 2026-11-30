@@ -9,7 +9,6 @@ export function FilterBar({
   dateTo, setDateTo,
   activeFilters, clearFilters,
   onChangePage,
-  onlyGerentes, setOnlyGerentes,
   filterZona, setFilterZona,
 }) {
   function handle(setter) {
@@ -63,19 +62,6 @@ export function FilterBar({
           </select>
         </div>
 
-        <div className="field">
-          <span className="field-lbl">Gerentes</span>
-          <select
-            value={onlyGerentes ? 'SI' : ''}
-            onChange={e => {
-              setOnlyGerentes(e.target.value === 'SI')
-              onChangePage(1)
-            }}
-          >
-            <option value="">Todos</option>
-            <option value="SI">Solo gerentes</option>
-          </select>
-        </div>
 
         <div className="field">
           <span className="field-lbl">Asesor</span>
