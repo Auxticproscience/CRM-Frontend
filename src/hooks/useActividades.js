@@ -16,8 +16,6 @@ function useActividades() {
   const [loading, setLoading] = useState(true)
   const [error, setError]     = useState(null)
   
-
-  const [onlyGerentes, setOnlyGerentes] = useState(false);
   const [search, setSearch]                       = useState('')
   const [filterEstado, setFilterEstado]           = useState('')
   const [filterTipo, setFilterTipo]               = useState('')
@@ -49,7 +47,6 @@ function useActividades() {
         })
     }, [])
 
-  const ASESORES_GERENTES = ['JULIO CESAR DIAZ COLORADO','MICHAEL JHESIT OSORIO RIOS']
   const ZONAS = {
     ORIENTE: [
       'JUAN SEBASTIAN LOPEZ JAIMES',
@@ -69,44 +66,20 @@ function useActividades() {
   };
   
   const options = useMemo(() => {
-  const normalizar = (nombre = '') =>
-    nombre
-      .toUpperCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .trim()
-      .split(/\s+/)
-      .sort()
-      .join(' ');
-
   const propietarios = [
-    ...new Set(data.map(r => r.propietario).filter(Boolean))
+    ...new Set(data.map(r => r.propietario).filter(Boolean)),
   ].sort();
 
-  const nombresGerentes = new Set(
-    ASESORES_GERENTES.map(normalizar)
-  );
-
-  const asesoresGerentes = propietarios.filter(p =>
-    nombresGerentes.has(normalizar(p))
-  );
-
-  const asesores = propietarios.filter(p =>
-    !nombresGerentes.has(normalizar(p))
-  );
-
-  const set = key => [
-    ...new Set(data.map(r => r[key]).filter(Boolean))
+  const valoresUnicos = key => [
+    ...new Set(data.map(r => r[key]).filter(Boolean)),
   ].sort();
 
   return {
-    estados: set('estado'),
-    tipos: set('tipo'),
-    clientes: set('cliente'),
+    estados: valoresUnicos('estado'),
+    tipos: valoresUnicos('tipo'),
+    clientes: valoresUnicos('cliente'),
     propietarios,
-    asesores,
-    asesoresGerentes,
-
+    asesores: propietarios,
     asesoresFiltro: propietarios,
   };
 }, [data]);
@@ -145,13 +118,6 @@ function useActividades() {
   if (filterEstado) rows = rows.filter(r => r.estado === filterEstado)
   if (filterTipo)   rows = rows.filter(r => r.tipo === filterTipo)
 
-  if (onlyGerentes) {
-  const gerentesNormalizados = ASESORES_GERENTES.map(normalizeWords);
-
-  rows = rows.filter(r =>
-    gerentesNormalizados.includes(normalizeWords(r.propietario))
-  );
-}
 
 if (filterPropietario) {
   rows = rows.filter(r =>
