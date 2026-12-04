@@ -42,3 +42,9 @@ crm-activities > section, crm-quotes > section { padding: 0 1rem 1rem; }
 @media (prefers-reduced-motion: reduce) {
   .progress-fillGesti, .stat-card { transition: none; }
 }
+
+/* A wrapped navigation bar must grow with its links instead of covering the page. */
+.navbar { background: var(--bg-2); min-height: 60px; }
+@media (max-width: 768px) {
+  .navbar { height: auto; padding: .75rem; gap: .75rem; }
+}

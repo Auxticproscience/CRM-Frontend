@@ -189,3 +189,16 @@ test.describe("pantalla pequeña", () => {
     expect(await table.evaluate(el=>el.scrollWidth > el.clientWidth)).toBe(true);
   });
 });
+
+test.describe("cabecera móvil", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+  test("la navegación no se superpone al título", async ({ page }) => {
+    await page.route("**/api/actividades", route => route.fulfill({json:[]}));
+    await page.goto("/gestiones");
+    const heading = page.getByRole("heading",{name:"Gestiones",exact:true});
+    await expect(heading).toBeVisible();
+    const titleTop = await heading.evaluate(el=>el.getBoundingClientRect().top);
+    const navBottom = await page.getByRole("navigation").evaluate(el=>el.getBoundingClientRect().bottom);
+    expect(titleTop).toBeGreaterThanOrEqual(navBottom);
+  });
+});
