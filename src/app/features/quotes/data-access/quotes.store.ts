@@ -1,4 +1,4 @@
-import { Component, computed, inject } from "@angular/core";
+import { Injectable, computed, inject } from "@angular/core";
 import { takeUntilDestroyed, toObservable } from "@angular/core/rxjs-interop";
 import {
   catchError,
@@ -9,19 +9,12 @@ import {
   switchMap,
   tap,
 } from "rxjs";
-import { CrmApi } from "../core/api";
-import { QUOTE_COLUMNS } from "../core/columns";
-import { quoteStats } from "../core/domain";
-import { ListState } from "../core/list-state";
-import { LoadingComponent } from "../shared/loading.component";
-import { PageHeader } from "../shared/page-header";
-import { ListComponent } from "../shared/list.component";
-@Component({
-  selector: "crm-quotes",
-  imports: [ListComponent, LoadingComponent, PageHeader],
-  templateUrl: "./quotes.html",
-})
-export class Quotes {
+import { CrmApi } from "../../../core/api";
+import { QUOTE_COLUMNS } from "../../../core/columns";
+import { quoteStats } from "../../../core/domain";
+import { ListState } from "../../../core/list-state";
+@Injectable()
+export class QuotesStore {
   readonly state = new ListState(
     "quotes",
     QUOTE_COLUMNS,

@@ -1,0 +1,9 @@
+<crm-loading [active]="store.state.loading()" message="Cargando gestiones" />
+<section
+  [attr.inert]="store.state.loading() ? '' : null"
+  [attr.aria-busy]="store.state.loading()"
+>
+  <crm-page-header title="Gestiones" />
+  <crm-activities-summary [store]="store" />
+  <crm-list [state]="store.state" />
+</section>

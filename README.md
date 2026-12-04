@@ -47,3 +47,7 @@ Comparar datos reales y presentación contra React en los dominios autorizados d
 Los endpoints de actividades y cotizaciones respondieron HTTP 200 en consultas directas de lectura y sus estructuras coinciden con el cliente. Una consulta con `Origin: http://localhost:4200` respondió HTTP 403: ese origen requiere autorización CORS en el backend antes de probar datos reales desde el navegador local. Las pruebas E2E usan respuestas controladas y no escriben datos reales.
 
 Las 8 pruebas de dominio, la comprobación TypeScript y el build se ejecutaron correctamente en el entorno de trabajo. Las pruebas E2E están incluidas, pero su ejecución local quedó bloqueada por la ausencia del binario Chromium y una respuesta 403 al intentar descargarlo. El workflow de GitHub las ejecuta en un entorno con navegador.
+
+## Mantenimiento y estructura modular
+
+Consultar [la guía de arquitectura](docs/ARCHITECTURE.md) para localizar stores, páginas, componentes compartidos y reglas comerciales. Las funcionalidades tienen stores de alcance de página y plantillas separadas. Gestiones y cotizaciones muestran un loader visual hasta terminar sus consultas.

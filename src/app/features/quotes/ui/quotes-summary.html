@@ -1,0 +1,24 @@
+<div class="main">
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-label">Total</span
+      ><span class="stat-value">{{ store().stats().total }}</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Forecast</span
+      ><span class="stat-value"
+        >{{ store().state.money(store().stats().subtotal) }}</span
+      >
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Con pedido ERP</span
+      ><span class="stat-value">{{ store().stats().ordered }}</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Payland</span
+      ><span class="stat-value"
+        >{{ store().state.money(store().stats().orderedValue) }}</span
+      >
+    </div>
+  </div>
+</div>

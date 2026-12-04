@@ -1,0 +1,44 @@
+/* Shared layout rules. Feature-specific rules belong next to their component. */
+crm-page-header, crm-filters, crm-data-table, crm-pagination,
+crm-activities-summary, crm-quotes-summary { display: block; min-width: 0; }
+crm-column-selector { display: block; position: relative; }
+.app-main { min-width: 0; }
+crm-activities > section, crm-quotes > section { padding: 0 1rem 1rem; }
+.filter-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: .85rem; }
+.field { min-width: 0; }
+.field input, .field select { width: 100%; min-width: 0; min-height: 42px; background: var(--bg-2); color: var(--text); }
+.filter-top { align-items: center; }
+.active-filters:empty { display: none; }
+.filter-chip { max-width: 100%; overflow-wrap: anywhere; }
+.filter-chip button { min-width: 28px; min-height: 28px; justify-content: center; }
+.stats-bar, .cotizaciones-scope .stats-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr)); align-items: stretch; gap: .85rem; }
+.stat-card, .cotizaciones-scope .stat-item { min-width: 0; padding: 1rem; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-2); }
+.stat-label { white-space: normal; line-height: 1.5; }
+.stat-value { overflow-wrap: anywhere; font-size: clamp(1.3rem, 2vw, 1.75rem); }
+.stat-card p { color: var(--text-3); font-size: .8rem; margin: .3rem 0; }
+.table-header { flex-wrap: wrap; gap: .75rem; }
+.table-wrap { overflow-x: auto; max-width: 100%; scrollbar-gutter: stable; }
+.table-wrap table { min-width: 720px; }
+.table-wrap td { max-width: 280px; }
+.table-wrap td > span:not(.badge) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.table-wrap th { position: sticky; top: 0; background: var(--bg-2); }
+.sort-button { min-height: 40px; width: 100%; }
+.pagination { align-items: center; border-top: 1px solid var(--border); }
+.pagination-buttons { flex-wrap: wrap; }
+.pagination button { min-height: 40px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-2); color: var(--text); }
+.pagination button:not(:disabled):hover { background: var(--accent-dim); border-color: var(--accent); }
+.col-selector-panel { max-height: min(65vh, 440px); overflow-y: auto; width: min(290px, calc(100vw - 3rem)); z-index: 20; }
+.col-selector-item input { width: 18px; height: 18px; }
+.inline-error { margin: 1rem 0; padding: 1rem; border: 1px solid #d85151; border-radius: var(--radius); color: var(--text); background: var(--bg-2); }
+@media (max-width: 640px) {
+  crm-activities > section, crm-quotes > section { padding: 0 .65rem .65rem; }
+  .navbar { gap: .75rem; padding: .75rem; }
+  .navbar-tabs { width: 100%; overflow-x: auto; }
+  .nav-tab { flex: 1; text-align: center; min-height: 44px; }
+  .topbar { flex-wrap: wrap; height: auto; gap: .5rem; padding-block: 1rem; }
+  .pagination { align-items: stretch; }
+  .pagination-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .progress-fillGesti, .stat-card { transition: none; }
+}

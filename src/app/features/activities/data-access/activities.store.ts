@@ -1,19 +1,12 @@
-import { Component, computed, inject } from "@angular/core";
+import { Injectable, computed, inject } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
-import { CrmApi } from "../core/api";
-import { ACTIVITY_COLUMNS } from "../core/columns";
-import { ZONES } from "../core/commercial-config";
-import { targetsFor } from "../core/targets";
-import { ListState } from "../core/list-state";
-import { LoadingComponent } from "../shared/loading.component";
-import { PageHeader } from "../shared/page-header";
-import { ListComponent } from "../shared/list.component";
-@Component({
-  selector: "crm-activities",
-  imports: [ListComponent, LoadingComponent, PageHeader],
-  templateUrl: "./activities.html",
-})
-export class Activities {
+import { CrmApi } from "../../../core/api";
+import { ACTIVITY_COLUMNS } from "../../../core/columns";
+import { ZONES } from "../../../core/commercial-config";
+import { targetsFor } from "../../../core/targets";
+import { ListState } from "../../../core/list-state";
+@Injectable()
+export class ActivitiesStore {
   readonly state = new ListState(
     "activities",
     ACTIVITY_COLUMNS,

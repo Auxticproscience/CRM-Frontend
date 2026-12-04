@@ -1,0 +1,55 @@
+@let s = state();
+<div
+  class="table-wrap"
+  role="region"
+  aria-label="Resultados, desplaza horizontalmente para ver todas las columnas"
+  tabindex="0"
+>
+  <table>
+    <thead>
+      <tr>
+        @for (col of s.visibleColumns(); track col.key) {
+        <th
+          [class.sorted]="s.sortKey() === col.key"
+          [attr.aria-sort]="s.sortKey() === col.key ? (s.sortDir() === 'asc' ? 'ascending' : 'descending') : 'none'"
+        >
+          <button class="sort-button" (click)="s.sort(col.key)">
+            {{col.label}}
+            <span class="sort-icon"
+              >{{s.sortKey() === col.key ? (s.sortDir() === 'asc' ? '↑' : '↓') :
+              '↕'}}</span
+            >
+          </button>
+        </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @if (s.loading()) {
+      <tr>
+        <td [attr.colspan]="s.visibleColumns().length">
+          <div class="empty-state" role="status">Cargando datos…</div>
+        </td>
+      </tr>
+      } @else { @for (row of s.rows(); track $index) {
+      <tr>
+        @for (col of s.visibleColumns(); track col.key) {
+        <td>
+          <span [class]="s.badge(row,col.key)" [title]="s.format(row,col.key)"
+            >{{s.format(row,col.key)}}</span
+          >
+        </td>
+        }
+      </tr>
+      } @empty {
+      <tr>
+        <td [attr.colspan]="s.visibleColumns().length">
+          <div class="empty-state">
+            No hay resultados para los filtros aplicados.
+          </div>
+        </td>
+      </tr>
+      } }
+    </tbody>
+  </table>
+</div>

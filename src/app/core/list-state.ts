@@ -85,14 +85,21 @@ export class ListState {
       !!this.filters().to &&
       this.filters().from > this.filters().to,
   );
+  private readonly optionLists = computed(() => {
+    const lists: Record<string, string[]> = {};
+    for (const field of this.fields) {
+      lists[field.key] = [
+        ...new Set(
+          this.data()
+            .map((row) => String(row[field.key] ?? ""))
+            .filter(Boolean),
+        ),
+      ].sort();
+    }
+    return lists;
+  });
   options(key: string): string[] {
-    return [
-      ...new Set(
-        this.data()
-          .map((r) => String(r[key] ?? ""))
-          .filter(Boolean),
-      ),
-    ].sort();
+    return this.optionLists()[key] || [];
   }
   change(key: string, value: string) {
     this.page.set(1);

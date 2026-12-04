@@ -20,6 +20,8 @@
 @import './cotizaciones.css';
 
 
+@import './components/usability.css';
+
 app-root, crm-home, crm-activities, crm-quotes, crm-dashboard, crm-list { display: block; }
 a.navbar-brand, a.nav-tab, a.lp-card { color: inherit; text-decoration: none; }
 .sort-button { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; text-align: inherit; }
