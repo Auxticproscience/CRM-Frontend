@@ -7,11 +7,14 @@ export const routes: Routes = [
   {
     path: "gestiones",
     loadComponent: () =>
-      import("./features/activities").then((m) => m.Activities),
+      import("./features/activities/pages/activities").then(
+        (m) => m.Activities,
+      ),
   },
   {
     path: "cotizaciones",
-    loadComponent: () => import("./features/quotes").then((m) => m.Quotes),
+    loadComponent: () =>
+      import("./features/quotes/pages/quotes").then((m) => m.Quotes),
   },
   {
     path: "dashboard",

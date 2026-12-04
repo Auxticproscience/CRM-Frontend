@@ -1,0 +1,11 @@
+<crm-loading [active]="store.state.loading()" message="Cargando cotizaciones" />
+<section
+  [attr.inert]="store.state.loading() ? '' : null"
+  [attr.aria-busy]="store.state.loading()"
+>
+  <div class="cotizaciones-scope">
+    <crm-page-header title="Cotizaciones" />
+    <crm-quotes-summary [store]="store" />
+    <crm-list [state]="store.state" />
+  </div>
+</section>

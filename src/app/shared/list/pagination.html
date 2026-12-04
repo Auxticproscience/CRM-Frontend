@@ -1,0 +1,27 @@
+@let s = state();
+<div class="pagination">
+  <span
+    >{{s.filtered().length}} registros · Página {{s.currentPage()}} de
+    {{s.totalPages()}}</span
+  >
+  <div class="pagination-buttons">
+    <button (click)="s.page.set(1)" [disabled]="s.currentPage() === 1">
+      Primera</button
+    ><button
+      (click)="s.page.set(s.currentPage()-1)"
+      [disabled]="s.currentPage() === 1"
+    >
+      Anterior</button
+    ><button
+      (click)="s.page.set(s.currentPage()+1)"
+      [disabled]="s.currentPage() === s.totalPages()"
+    >
+      Siguiente</button
+    ><button
+      (click)="s.page.set(s.totalPages())"
+      [disabled]="s.currentPage() === s.totalPages()"
+    >
+      Última
+    </button>
+  </div>
+</div>

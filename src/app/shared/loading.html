@@ -1,0 +1,13 @@
+@if (active()) {
+<div class="app-loader" role="status" aria-live="polite" aria-atomic="true">
+  <div class="loader-content">
+    <div class="logo-wrapper">
+      <img src="/images/Logo.png" class="logo" alt="ProScience" />
+    </div>
+    <p class="loading-title">{{ message() }}</p>
+    <div class="progress-bar" aria-hidden="true">
+      <div class="progress-fill"></div>
+    </div>
+  </div>
+</div>
+}
