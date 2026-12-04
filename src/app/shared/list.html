@@ -17,6 +17,7 @@
     <label class="field"
       ><span class="field-lbl">Zona</span
       ><select
+        aria-label="Zona"
         [ngModel]="s.filters().zone"
         (ngModelChange)="s.change('zone',$event)"
       >
@@ -29,6 +30,7 @@
     <label class="field"
       ><span class="field-lbl">{{field.label}}</span
       ><select
+        [attr.aria-label]="field.label"
         [ngModel]="s.filters().values[field.key] || ''"
         (ngModelChange)="s.change(field.key,$event)"
       >
