@@ -1,53 +1,27 @@
-# CRM ProScience — Angular LTS
+# CRM ProScience — despliegue
 
-Migración de React a Angular 21.2.27, Angular CLI/build 21.2.32, TypeScript 5.9 y Node 24.22.3. Las versiones exactas instaladas están en `package-lock.json`.
+## Contenedor
 
-## Ejecutar
+Construir con el `Dockerfile` de la raíz. Imagen multi-stage: Node 24.22.3 compila Angular y Nginx 1.30.7 sirve los archivos estáticos como usuario sin privilegios. La imagen final no contiene Node, dependencias de compilación, pruebas ni credenciales.
 
-```sh
-nvm use
-npm ci
-export CRM_API_URL=https://crm-backend-br1g.onrender.com
-npm run dev
-```
+Configurar en el servicio de contenedores:
 
-En PowerShell, usar `$env:CRM_API_URL = 'https://crm-backend-br1g.onrender.com'` antes de `npm run dev`.
-La variable existente `VITE_API_URL` también funciona. No se carga `.env` automáticamente: configurar la variable en la terminal o en el proveedor de despliegue.
+| Variable / ajuste | Valor |
+| --- | --- |
+| `CRM_API_URL` | URL pública HTTPS del backend, obligatoria, sin credenciales, query ni fragmento. |
+| `PORT` | Puerto HTTP del contenedor, predeterminado `8080`; admite 1024–65535. |
+| Health check | `GET /healthz`, respuesta `200`. |
+| TLS | Terminar HTTPS en el balanceador o plataforma de despliegue. |
+| Escritura | Solo `/tmp`. Compatible con raíz de solo lectura y `/tmp` como tmpfs con modo 1777. |
 
-```sh
-npm run test
-npm run typecheck
-npm run build
-npx playwright install chromium
-npm run test:e2e
-```
+La configuración se genera al arrancar. Una misma imagen puede apuntar a distintos backends sin recompilar. `config.js` e `index.html` no se cachean; los bundles con hash tienen caché inmutable. Las rutas Angular admiten acceso directo; un asset inexistente devuelve 404.
 
-Salida de producción: `dist/crm/browser`. `public/config.js` se genera antes del arranque/build; contiene únicamente la URL pública de la API. Nunca colocar secretos ahí.
+En el backend, autorizar el dominio público del frontend en `URL_FRONT` para permitir CORS. El contenedor no actúa como proxy de la API.
 
 ## Vercel
 
-Configurar Node 24.x y `CRM_API_URL` (o conservar `VITE_API_URL`). `vercel.json` define Angular, el comando de build, la salida y las rutas de la SPA. Verificar CORS del backend para el dominio de preview antes de aprobar producción. El backend no se modifica en esta migración.
+El despliegue estático existente sigue usando `vercel.json`, Node 24.x y `CRM_API_URL` o la variable existente `VITE_API_URL`. Vercel genera la configuración en build; Docker la genera al arrancar. Una URL ausente detiene el build estático o el arranque del contenedor.
 
-## Estructura y comportamiento
+## Validación del despliegue
 
-- `src/app/core`: cliente HTTP, configuración comercial centralizada, filtros y cálculos tipados.
-- `src/app/features`: inicio, gestiones, cotizaciones y Power BI, con rutas de carga diferida.
-- `src/app/shared`: filtros accesibles, tablas, columnas y paginación de 25 filas.
-- `src/styles` y `public/images`: identidad visual original.
-- Gestiones conserva zonas, metas individuales y promedio de cumplimiento limitado a 100% por indicador. El total global de asesores sigue procediendo de los nombres devueltos por la API, igual que en React.
-- Cotizaciones conserva paginación de servidor de 200 registros, fechas, Forecast y Payland sobre subtotal. Cambiar fechas cancela la consulta anterior. No hay escrituras a la API.
-- Se corrige la referencia inexistente `crm.zonas`, el borrado de zona al limpiar filtros y la inclusión de los últimos milisegundos del día final. Se limita la página al total disponible y se conserva al menos una columna visible.
-
-## Validación pendiente antes de producción
-
-Comparar datos reales y presentación contra React en los dominios autorizados del backend, incluido Power BI. No se ha cambiado la política de acceso del backend ni se ha fusionado la migración en `main`.
-
-## Resultado de comprobación del backend (4 diciembre 2026)
-
-Los endpoints de actividades y cotizaciones respondieron HTTP 200 en consultas directas de lectura y sus estructuras coinciden con el cliente. Una consulta con `Origin: http://localhost:4200` respondió HTTP 403: ese origen requiere autorización CORS en el backend antes de probar datos reales desde el navegador local. Las pruebas E2E usan respuestas controladas y no escriben datos reales.
-
-Las 8 pruebas de dominio, la comprobación TypeScript y el build se ejecutaron correctamente en el entorno de trabajo. Las pruebas E2E están incluidas, pero su ejecución local quedó bloqueada por la ausencia del binario Chromium y una respuesta 403 al intentar descargarlo. El workflow de GitHub las ejecuta en un entorno con navegador.
-
-## Mantenimiento y estructura modular
-
-Consultar [la guía de arquitectura](docs/ARCHITECTURE.md) para localizar stores, páginas, componentes compartidos y reglas comerciales. Las funcionalidades tienen stores de alcance de página y plantillas separadas. Gestiones y cotizaciones muestran un loader visual hasta terminar sus consultas.
+GitHub Actions construye la imagen real, comprueba usuario sin privilegios, arranque con raíz de solo lectura, configuración obligatoria, rutas SPA, caché y health check. No publica ni despliega automáticamente la imagen.

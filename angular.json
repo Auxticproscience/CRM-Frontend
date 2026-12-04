@@ -20,7 +20,9 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles/index.css"],
+            "styles": [
+              "src/styles/index.css"
+            ],
             "outputPath": "dist/crm"
           },
           "configurations": {
@@ -38,25 +40,9 @@
                 "styles": true,
                 "fonts": false
               }
-            },
-            "development": {
-              "optimization": false,
-              "sourceMap": true
             }
           },
           "defaultConfiguration": "production"
-        },
-        "serve": {
-          "builder": "@angular/build:dev-server",
-          "configurations": {
-            "development": {
-              "buildTarget": "crm:build:development"
-            },
-            "production": {
-              "buildTarget": "crm:build:production"
-            }
-          },
-          "defaultConfiguration": "development"
         }
       }
     }
