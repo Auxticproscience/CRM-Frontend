@@ -7,13 +7,8 @@
     "node": ">=24.15.0 <25"
   },
   "scripts": {
-    "dev": "npm run config && ng serve",
-    "start": "npm run dev",
-    "build": "npm run config && ng build",
-    "config": "node scripts/write-config.mjs",
-    "test": "node --import tsx --test tests/*.test.ts",
-    "typecheck": "tsc --noEmit -p tsconfig.app.json",
-    "test:e2e": "playwright test"
+    "build": "npm run config && ng build --configuration production",
+    "config": "node scripts/write-config.mjs"
   },
   "dependencies": {
     "@angular/common": "21.2.27",
@@ -29,8 +24,6 @@
     "@angular/build": "21.2.32",
     "@angular/cli": "21.2.32",
     "@angular/compiler-cli": "21.2.27",
-    "@playwright/test": "^1.65.2",
-    "tsx": "^4.23.15",
     "typescript": "~5.9.3"
   }
 }

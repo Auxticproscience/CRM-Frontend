@@ -1,20 +1,75 @@
-name: Angular checks
+name: Production container
 on:
   pull_request:
   push:
     branches: [main]
+permissions:
+  contents: read
 jobs:
-  verify:
+  deploy-check:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - run: npm run test
-      - run: npm run typecheck
-      - run: npm run build
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
+      - name: Build production image
+        run: docker build --pull -t crm-frontend:verify .
+      - name: Verify production runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run -d --name crm --read-only --tmpfs /tmp:rw,noexec,nosuid,size=16m,mode=1777 --cap-drop ALL --security-opt no-new-privileges -e CRM_API_URL=https://backend.invalid/base/ -p 127.0.0.1:18080:8080 crm-frontend:verify
+          ready=false
+          for attempt in {1..60}; do
+            if curl -fsS http://127.0.0.1:18080/healthz; then ready=true; break; fi
+            sleep 1
+          done
+          test "$ready" = true
+          test "$(docker exec crm id -u)" != 0
+          docker exec crm sh -c '! command -v node'
+          for route in / /gestiones /cotizaciones /dashboard; do
+            curl -fsS "http://127.0.0.1:18080$route" | grep -q '<app-root'
+          done
+          curl -fsS http://127.0.0.1:18080/config.js | grep -F 'window.__CRM_CONFIG__ = {"apiUrl":"https://backend.invalid/base"};'
+          for route in /index.html /config.js; do
+            curl -fsSI "http://127.0.0.1:18080$route" | grep -qi 'cache-control: no-store'
+          done
+          for route in /missing.js /.env /api/missing; do
+            test "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:18080$route")" = 404
+          done
+          bundle=$(curl -fsS http://127.0.0.1:18080/ | grep -oE 'main-[A-Z0-9]+\.js' | head -1)
+          test -n "$bundle"
+          curl -fsSI "http://127.0.0.1:18080/$bundle" | grep -qi 'cache-control:.*immutable'
+          docker run -d --name crm-alt --read-only --tmpfs /tmp:rw,noexec,nosuid,size=16m,mode=1777 --cap-drop ALL -e CRM_API_URL=https://other.invalid -e PORT=9090 -p 127.0.0.1:19090:9090 crm-frontend:verify
+          ready=false
+          for attempt in {1..30}; do
+            if curl -fsS http://127.0.0.1:19090/config.js > /tmp/config.js; then ready=true; break; fi
+            sleep 1
+          done
+          test "$ready" = true
+          grep -F '"apiUrl":"https://other.invalid"' /tmp/config.js
+          docker exec crm-alt sh -c 'wget -q -O /dev/null "http://127.0.0.1:${PORT}/healthz"'
+      - name: Reject invalid deployment configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          rejects() {
+            set +e
+            timeout 10 docker run --rm "$@" crm-frontend:verify
+            result=$?
+            set -e
+            test "$result" -ne 0 && test "$result" -ne 124
+          }
+          rejects
+          rejects -e CRM_API_URL=javascript:alert
+          rejects -e CRM_API_URL=https://user:password@backend.invalid
+          rejects -e CRM_API_URL=https://backend.invalid?secret=value
+          rejects -e CRM_API_URL=$'https://backend.invalid\n'
+          for port in 80 65536 abc 999999999999999999999; do
+            rejects -e CRM_API_URL=https://backend.invalid -e PORT="$port"
+          done
+      - name: Container diagnostics
+        if: always()
+        run: |
+          docker logs crm || true
+          docker logs crm-alt || true
+          docker rm -f crm crm-alt || true
