@@ -20,3 +20,13 @@
 @import './cotizaciones.css';
 
 @import './loader.css';
+app-root, crm-home, crm-activities, crm-quotes, crm-dashboard, crm-list { display: block; }
+a.navbar-brand, a.nav-tab, a.lp-card { color: inherit; text-decoration: none; }
+.sort-button { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; text-align: inherit; }
+.pagination { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem; flex-wrap: wrap; }
+.pagination-buttons { display: flex; gap: .5rem; }
+.pagination button, .col-selector-panel button { cursor: pointer; padding: .4rem .6rem; }
+button:disabled { cursor: default; opacity: .5; }
+:focus-visible { outline: 2px solid #00b8aa; outline-offset: 3px; }
+.topbar h1 { font-size: 1rem; }
+@media (max-width: 640px) { .navbar { flex-wrap: wrap; } .stats-bar { flex-wrap: wrap; } .filter-grid { grid-template-columns: 1fr; } }

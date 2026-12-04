@@ -1,0 +1,179 @@
+@let s = state();
+<section class="filter-section" aria-label="Filtros">
+  <div class="filter-top">
+    <span class="filter-label">Filtros</span
+    ><button class="btn btn-ghost" (click)="s.clear()">Limpiar todo ×</button>
+  </div>
+  <div class="filter-grid">
+    <label class="field"
+      ><span class="field-lbl">Buscar</span
+      ><input
+        type="search"
+        placeholder="Buscar…"
+        [ngModel]="s.filters().search"
+        (ngModelChange)="s.change('search',$event)"
+    /></label>
+    @if (s.kind === 'activities') {
+    <label class="field"
+      ><span class="field-lbl">Zona</span
+      ><select
+        [ngModel]="s.filters().zone"
+        (ngModelChange)="s.change('zone',$event)"
+      >
+        <option value="">Todos</option>
+        <option value="ORIENTE">Oriente</option>
+        <option value="OCCIDENTE">Occidente</option>
+      </select></label
+    >
+    } @for (field of s.fields; track field.key) {
+    <label class="field"
+      ><span class="field-lbl">{{field.label}}</span
+      ><select
+        [ngModel]="s.filters().values[field.key] || ''"
+        (ngModelChange)="s.change(field.key,$event)"
+      >
+        <option value="">Todos</option>
+        @for (value of s.options(field.key); track value) {
+        <option [value]="value">{{value}}</option>
+        }
+      </select></label
+    >
+    }
+    <label class="field"
+      ><span class="field-lbl">Desde</span
+      ><input
+        type="date"
+        [ngModel]="s.filters().from"
+        (ngModelChange)="s.change('from',$event)"
+    /></label>
+    <label class="field"
+      ><span class="field-lbl">Hasta</span
+      ><input
+        type="date"
+        [ngModel]="s.filters().to"
+        (ngModelChange)="s.change('to',$event)"
+    /></label>
+  </div>
+  @if (s.invalidDates()) {
+  <p role="alert">La fecha inicial debe ser anterior o igual a la final.</p>
+  }
+  <div class="active-filters">
+    @for (chip of s.chips(); track chip.key) {<span class="filter-chip"
+      >{{chip.label}}<button
+        [attr.aria-label]="'Quitar filtro ' + chip.label"
+        (click)="s.change(chip.key,'')"
+      >
+        ×
+      </button></span
+    >}
+  </div>
+</section>
+<section class="table-section" [attr.aria-busy]="s.loading()">
+  <div class="table-header">
+    <span class="table-title"
+      >{{s.kind === 'activities' ? 'Actividades' : 'Cotizaciones'}}
+      <span class="count-badge">{{s.filtered().length}}</span></span
+    >
+    @if (s.kind === 'quotes') {
+    <div class="col-selector">
+      <button
+        class="col-selector-btn"
+        (click)="s.columnPanel.set(!s.columnPanel())"
+        [attr.aria-expanded]="s.columnPanel()"
+      >
+        Columnas {{s.visibleKeys().length}}
+      </button>
+      @if (s.columnPanel()) {
+      <div class="col-selector-panel">
+        @for (col of s.columns; track col.key) {<label class="col-selector-item"
+          ><input
+            type="checkbox"
+            [checked]="s.visibleKeys().includes(col.key)"
+            [disabled]="s.visibleKeys().length === 1 && s.visibleKeys().includes(col.key)"
+            (change)="s.toggleColumn(col.key)"
+          />{{col.label}}</label
+        >}<button (click)="s.columnPanel.set(false)">Cerrar</button>
+      </div>
+      }
+    </div>
+    }
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          @for (col of s.visibleColumns(); track col.key) {
+          <th
+            [class.sorted]="s.sortKey() === col.key"
+            [attr.aria-sort]="s.sortKey() === col.key ? (s.sortDir() === 'asc' ? 'ascending' : 'descending') : 'none'"
+          >
+            <button class="sort-button" (click)="s.sort(col.key)">
+              {{col.label}}
+              <span class="sort-icon"
+                >{{s.sortKey() === col.key ? (s.sortDir() === 'asc' ? '↑' : '↓')
+                : '↕'}}</span
+              >
+            </button>
+          </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @if (s.loading()) {
+        <tr>
+          <td [attr.colspan]="s.visibleColumns().length">
+            <div class="empty-state" role="status">Cargando datos…</div>
+          </td>
+        </tr>
+        } @else { @for (row of s.rows(); track $index) {
+        <tr>
+          @for (col of s.visibleColumns(); track col.key) {
+          <td>
+            <span [class]="s.badge(row,col.key)" [title]="s.format(row,col.key)"
+              >{{s.format(row,col.key)}}</span
+            >
+          </td>
+          }
+        </tr>
+        } @empty {
+        <tr>
+          <td [attr.colspan]="s.visibleColumns().length">
+            <div class="empty-state">
+              No hay resultados para los filtros aplicados.
+            </div>
+          </td>
+        </tr>
+        } }
+      </tbody>
+    </table>
+  </div>
+  <div class="pagination">
+    <span
+      >{{s.filtered().length}} registros · Página {{s.currentPage()}} de
+      {{s.totalPages()}}</span
+    >
+    <div class="pagination-buttons">
+      <button (click)="s.page.set(1)" [disabled]="s.currentPage() === 1">
+        Primera</button
+      ><button
+        (click)="s.page.set(s.currentPage()-1)"
+        [disabled]="s.currentPage() === 1"
+      >
+        Anterior</button
+      ><button
+        (click)="s.page.set(s.currentPage()+1)"
+        [disabled]="s.currentPage() === s.totalPages()"
+      >
+        Siguiente</button
+      ><button
+        (click)="s.page.set(s.totalPages())"
+        [disabled]="s.currentPage() === s.totalPages()"
+      >
+        Última
+      </button>
+    </div>
+  </div>
+</section>
+@if (s.error()) {
+<div class="toast" role="alert">{{s.error()}}</div>
+}
