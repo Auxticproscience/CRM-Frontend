@@ -183,7 +183,8 @@ test.describe("pantalla pequeña", () => {
     await expect(page.getByLabel("Zona",{exact:true})).toBeVisible();
     await expect(page.getByRole("button",{name:"Siguiente",exact:true})).toBeVisible();
     const fits = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
-    expect(fits).toBe(true);
+    const overflow = await page.evaluate(() => Array.from(document.querySelectorAll("body *")).filter(el => { const r=el.getBoundingClientRect(); return r.right > innerWidth+1 && !el.closest(".table-wrap"); }).map(el=>({tag:el.tagName,cls:el.className,width:el.getBoundingClientRect().width,right:el.getBoundingClientRect().right})).slice(0,15));
+    expect(fits, JSON.stringify(overflow)).toBe(true);
     const table = page.getByRole("region",{name:"Resultados, desplaza horizontalmente para ver todas las columnas"});
     await expect(table).toBeVisible();
     expect(await table.evaluate(el=>el.scrollWidth > el.clientWidth)).toBe(true);
