@@ -28,7 +28,7 @@
       @if (s.loading()) {
       <tr>
         <td [attr.colspan]="s.visibleColumns().length">
-          <div class="empty-state" role="status">Cargando datos…</div>
+          <div class="empty-state">Cargando datos…</div>
         </td>
       </tr>
       } @else { @for (row of s.rows(); track $index) {
