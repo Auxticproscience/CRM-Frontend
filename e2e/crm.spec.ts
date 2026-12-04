@@ -94,3 +94,47 @@ test("muestra errores del backend sin dejar carga permanente", async ({
   );
   await expect(page.getByText("Cargando datos…")).toHaveCount(0);
 });
+
+test("loader de gestiones permanece durante la petición y desaparece al fallar", async ({ page }) => {
+  let release!: () => void;
+  const pending = new Promise<void>(resolve => { release = resolve; });
+  await page.route("**/api/actividades", async route => {
+    await pending;
+    await route.fulfill({ status: 503, json: { mensaje: "Error de prueba" } });
+  });
+  await page.goto("/gestiones");
+  await expect(page.getByRole("status")).toHaveText("Cargando gestiones");
+  await expect(page.locator("crm-activities > section")).toHaveAttribute("inert", "");
+  release();
+  await expect(page.getByRole("status")).toHaveCount(0);
+  await expect(page.getByRole("alert")).toHaveText("Error de prueba");
+  await expect(page.locator("crm-activities > section")).not.toHaveAttribute("inert", "");
+});
+
+test("loader de cotizaciones espera todas las páginas y se reactiva al cambiar fechas", async ({ page }) => {
+  let release!: () => void;
+  const pending = new Promise<void>(resolve => { release = resolve; });
+  let secondPageRequested!: () => void;
+  const requested = new Promise<void>(resolve => { secondPageRequested = resolve; });
+  await page.route("**/api/cotizaciones?*", async route => {
+    const index = Number(new URL(route.request().url()).searchParams.get("page"));
+    if (index === 1) { secondPageRequested(); await pending; }
+    await route.fulfill({ json: { content: [{id: index, fechaCreacion: month(), numeroCotizacion: `COT-${index}`}], totalPages: 2, last: index === 1 } });
+  });
+  await page.goto("/cotizaciones");
+  await requested;
+  await expect(page.getByRole("status")).toHaveText("Cargando cotizaciones");
+  release();
+  await expect(page.getByRole("status")).toHaveCount(0);
+  await expect(page.locator("tbody tr")).toHaveCount(2);
+  let releaseRefresh!: () => void;
+  const refresh = new Promise<void>(resolve => { releaseRefresh = resolve; });
+  await page.route("**/api/cotizaciones?*", async route => {
+    await refresh;
+    await route.fulfill({json: { content: [], totalPages: 1, last: true }});
+  });
+  await page.getByLabel("Desde", { exact: true }).fill("2026-01-01");
+  await expect(page.getByRole("status")).toHaveText("Cargando cotizaciones");
+  releaseRefresh();
+  await expect(page.getByRole("status")).toHaveCount(0);
+});

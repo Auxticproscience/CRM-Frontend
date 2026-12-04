@@ -1,0 +1,32 @@
+<crm-loading [active]="state.loading()" message="Cargando cotizaciones" />
+<section
+  [attr.inert]="state.loading() ? '' : null"
+  [attr.aria-busy]="state.loading()"
+>
+  <div class="cotizaciones-scope">
+    <crm-page-header title="Cotizaciones" />
+    <div class="main">
+      <div class="stats-bar">
+        <div class="stat-item">
+          <span class="stat-label">Total</span
+          ><span class="stat-value">{{ stats().total }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Forecast</span
+          ><span class="stat-value">{{ state.money(stats().subtotal) }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Con pedido ERP</span
+          ><span class="stat-value">{{ stats().ordered }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Payland</span
+          ><span class="stat-value"
+            >{{ state.money(stats().orderedValue) }}</span
+          >
+        </div>
+      </div>
+    </div>
+    <crm-list [state]="state" />
+  </div>
+</section>

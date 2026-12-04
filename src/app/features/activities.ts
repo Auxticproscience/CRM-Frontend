@@ -1,60 +1,17 @@
-import { Component, computed, DestroyRef, inject } from "@angular/core";
+import { Component, computed, inject } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { CrmApi } from "../core/api";
 import { ACTIVITY_COLUMNS } from "../core/columns";
 import { ZONES } from "../core/commercial-config";
 import { targetsFor } from "../core/targets";
 import { ListState } from "../core/list-state";
+import { LoadingComponent } from "../shared/loading.component";
+import { PageHeader } from "../shared/page-header";
 import { ListComponent } from "../shared/list.component";
 @Component({
   selector: "crm-activities",
-  imports: [ListComponent],
-  template: ` <header class="topbar">
-      <h1>Gestiones</h1>
-      <span class="topbar-meta">{{ state.now() }}</span>
-    </header>
-    <div class="main">
-      <div class="stats-bar">
-        <div class="stat-card">
-          <span class="stat-label"
-            >Total · {{ state.filters().from || "Inicio" }} →
-            {{ state.filters().to || "Hoy" }}</span
-          ><span class="stat-value accent">{{ total() }}</span>
-        </div>
-        @for (item of indicators(); track item.key) {
-          <div class="stat-card">
-            <span class="stat-label">{{ item.label }} · {{ ownerLabel() }}</span
-            ><span class="stat-value">{{ item.actual }}</span>
-            <p>
-              {{ item.percent.toFixed(1) }}% · {{ item.actual }} /
-              {{ item.target }}
-            </p>
-            <div class="progress-barGesti">
-              <div
-                class="progress-fillGesti"
-                [style.width.%]="item.percent"
-                [style.backgroundColor]="
-                  item.percent >= 100
-                    ? 'rgb(19,199,28)'
-                    : item.percent >= 60
-                      ? 'rgb(255,180,0)'
-                      : 'rgb(220,50,50)'
-                "
-              ></div>
-            </div>
-          </div>
-        }
-        <div class="stat-card">
-          <span class="stat-label">Cumplimiento total</span
-          ><span class="stat-value">{{ completion().toFixed(1) }}%</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-label">Filtrados</span
-          ><span class="stat-value">{{ state.filtered().length }}</span>
-        </div>
-      </div>
-    </div>
-    <crm-list [state]="state" />`,
+  imports: [ListComponent, LoadingComponent, PageHeader],
+  templateUrl: "./activities.html",
 })
 export class Activities {
   readonly state = new ListState(
@@ -108,12 +65,6 @@ export class Activities {
     () => this.indicators().reduce((n, i) => n + i.percent, 0) / 3,
   );
   constructor() {
-    const destroy = inject(DestroyRef),
-      timer = setInterval(
-        () => this.state.now.set(new Date().toLocaleString("es-CO")),
-        30000,
-      );
-    destroy.onDestroy(() => clearInterval(timer));
     inject(CrmApi)
       .activities()
       .pipe(takeUntilDestroyed())

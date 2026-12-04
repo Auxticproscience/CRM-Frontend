@@ -29,7 +29,6 @@ export class ListState {
   readonly pageSize = 25;
   readonly columnPanel = signal(false);
   readonly visibleKeys = signal<string[]>([]);
-  readonly now = signal(new Date().toLocaleString("es-CO"));
   readonly format = formatCell;
   readonly money = money;
   constructor(
