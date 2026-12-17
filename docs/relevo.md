@@ -26,14 +26,18 @@ Los tiempos corresponden al proceso completo. Varían según lo que tarde Siesa 
 
 | Sección de Siesa CRM | Prefijo del nombre | Módulo de CRM ProScience |
 | --- | --- | --- |
-| Actividades | `ges` | Gestiones |
-| Cotizaciones | `cot` | Cotizaciones |
+| Actividades | `ges_` | Gestiones |
+| Cotizaciones | `cot_` | Cotizaciones |
+
+**El guion bajo forma parte del prefijo.** El backend toma el archivo más reciente de cada tipo según la fecha de modificación en OneDrive. Subir el reporte completo de Actividades, sin filtros adicionales por asesor, cliente o estado. Una carga parcial puede eliminar gestiones ausentes entre la primera y la última fecha válida del archivo. Las cotizaciones ausentes se conservan.
 
 ### Procesamiento automático en el backend del CRM
 
 Todos los días a las **8:00 a. m.**, el **backend del CRM** recorre las filas y columnas de los archivos de la carpeta **CRM**. Esta hora corresponde al inicio programado de la lectura. La hora en que los datos quedan visibles en el frontend depende de que termine el procesamiento.
 
 El frontend consulta los datos mediante la API. Si falta información de un módulo, revisar primero el rango mensual en Siesa, la carpeta privada, la extensión, el prefijo y la hora de carga del archivo correspondiente. Después, verificar el resultado del proceso programado y la respuesta de la API.
+
+Consultar la [guía del backend](https://github.com/Auxticproscience/CRM-Backend/blob/docs/relevo-crm/docs/relevo.md) para verificar el historial, interpretar las omisiones y recuperar una carga.
 
 ## Primer recorrido
 
@@ -141,6 +145,6 @@ Ambas vistas comparan los primeros diez caracteres de `fechaCreacion` con los l�
 ## Datos operativos por confirmar en el relevo
 
 - Entorno de producción, responsable de publicación, versión estable y procedimiento de reversión.
-- Manejo de cargas posteriores a las 8:00 a. m. y ubicación del registro de ejecución.
+- Responsable de autorizar reprocesos después de las 8:00 a. m.
 - Repositorio del backend, URL de pruebas y responsable de accesos.
 - Responsable de Power BI, frecuencia efectiva de actualización y definición comercial de Payland. La portada anuncia actualización diaria, pero el frontend no programa esa tarea.
