@@ -1,4 +1,8 @@
-# CRM ProScience — despliegue
+# CRM ProScience
+
+**[Guía de relevo funcional y técnico](docs/relevo.md)** · Recorrido por el CRM, cálculo de indicadores, ejecución local, API, mantenimiento y pruebas.
+
+# Despliegue
 
 ## Contenedor
 
