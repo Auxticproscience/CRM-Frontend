@@ -15,16 +15,24 @@ Según los tiempos reportados por el equipo, el ahorro estimado es de **25 a 37 
 
 Los tiempos corresponden al proceso completo. Varían según lo que tarde Siesa CRM en responder las consultas y descargar ambos archivos. Si el proceso se demora, conviene medir por separado las consultas, la descarga de cada archivo y la consulta de los datos en el frontend para identificar dónde se concentra la espera.
 
-## Descarga manual desde Siesa CRM
+## Actualización diaria desde Siesa CRM
 
-El equipo sigue descargando manualmente los dos archivos desde Siesa CRM. Para preparar la información de ambos módulos, realizar una descarga en cada sección.
+### Preparación manual
 
-| Sección de Siesa CRM | Acción manual | Módulo de CRM ProScience |
+1. Descargar un archivo de Excel (`.xlsx`) desde cada sección de Siesa CRM.
+2. Verificar que el nombre de cada archivo comience con el prefijo correspondiente. Conservar la extensión `.xlsx`.
+3. Subir ambos archivos a la carpeta privada **CRM** de OneDrive. Para que estén disponibles en la ejecución del día, comprobar antes de las 8:00 a. m. que ambos aparezcan en OneDrive y que la carga haya terminado.
+
+| Sección de Siesa CRM | Prefijo del nombre | Módulo de CRM ProScience |
 | --- | --- | --- |
-| Actividades | Consultar las actividades y descargar el archivo correspondiente. | Gestiones |
-| Cotizaciones | Consultar las cotizaciones y descargar el archivo correspondiente. | Cotizaciones |
+| Actividades | `ges` | Gestiones |
+| Cotizaciones | `cot` | Cotizaciones |
 
-El frontend consulta los datos mediante la API. Queda por documentar cómo se procesan los archivos descargados para que la API pueda ofrecer esos datos.
+### Lectura automática
+
+Todos los días a las **8:00 a. m.**, el programa recorre las filas y columnas de los archivos de la carpeta **CRM**. Esta hora corresponde al inicio programado de la lectura. La hora en que los datos quedan visibles en el frontend depende de que termine el procesamiento.
+
+El frontend consulta los datos mediante la API. Si falta información de un módulo, revisar primero la carpeta privada, la extensión, el prefijo y la hora de carga del archivo correspondiente. Después, verificar el resultado del proceso programado y la respuesta de la API.
 
 ## Primer recorrido
 
@@ -132,5 +140,6 @@ Ambas vistas comparan los primeros diez caracteres de `fechaCreacion` con los l�
 ## Datos operativos por confirmar en el relevo
 
 - Entorno de producción, responsable de publicación, versión estable y procedimiento de reversión.
+- Criterio de selección cuando hay varios archivos con el mismo prefijo, manejo de cargas posteriores a las 8:00 a. m. y ubicación del registro de ejecución.
 - Repositorio del backend, URL de pruebas y responsable de accesos.
 - Responsable de Power BI, frecuencia efectiva de actualización y definición comercial de Payland. La portada anuncia actualización diaria, pero el frontend no programa esa tarea.
