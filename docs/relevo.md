@@ -39,6 +39,18 @@ El frontend consulta los datos mediante la API. Si falta información de un mód
 
 Consultar la [guía del backend](https://github.com/Auxticproscience/CRM-Backend/blob/docs/relevo-crm/docs/relevo.md) para verificar el historial, interpretar las omisiones y recuperar una carga.
 
+## Infraestructura de producción
+
+El frontend Angular se publica en **Vercel** y consulta la API del backend alojado en **Render**. El backend ejecuta la importación diaria y guarda los datos en **Neon** (PostgreSQL).
+
+En Vercel, `CRM_API_URL` debe apuntar al origen público del backend en Render. Si cambia, volver a compilar el frontend. Las credenciales de Neon pertenecen al backend.
+
+## Cierre mensual
+
+**Procedimiento actual.** El equipo únicamente comprueba que las gestiones y cotizaciones del mes hayan quedado guardadas.
+
+**Recomendación para el relevo.** Los movimientos registrados en Siesa después de la última exportación del mes pueden quedar fuera cuando se reemplazan los archivos por los del mes siguiente. Seleccionar el mes que se acaba de cerrar en ambas vistas, retirar filtros adicionales y contrastar los últimos movimientos con Siesa. Al iniciar un mes, las vistas muestran el nuevo período de forma predeterminada.
+
 ## Primer recorrido
 
 Desde [Inicio](../src/app/features/home.ts) abre cada módulo. El logotipo vuelve al inicio. Ambas listas comienzan en el mes del navegador, ordenadas por fecha de creación descendente. Las tarjetas resumen todas las filas filtradas, aunque la tabla solo muestre 25 por página.
@@ -144,7 +156,7 @@ Ambas vistas comparan los primeros diez caracteres de `fechaCreacion` con los l�
 
 ## Datos operativos por confirmar en el relevo
 
-- Entorno de producción, responsable de publicación, versión estable y procedimiento de reversión.
+- Responsable de publicación, versión estable y procedimiento de reversión.
 - Responsable de autorizar reprocesos después de las 8:00 a. m.
 - Repositorio del backend, URL de pruebas y responsable de accesos.
 - Responsable de Power BI, frecuencia efectiva de actualización y definición comercial de Payland. La portada anuncia actualización diaria, pero el frontend no programa esa tarea.
