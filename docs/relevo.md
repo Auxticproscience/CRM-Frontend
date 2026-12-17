@@ -15,6 +15,17 @@ Según los tiempos reportados por el equipo, el ahorro estimado es de **25 a 37 
 
 Los tiempos corresponden al proceso completo. Varían según lo que tarde Siesa CRM en responder las consultas y descargar ambos archivos. Si el proceso se demora, conviene medir por separado las consultas, la descarga de cada archivo y la consulta de los datos en el frontend para identificar dónde se concentra la espera.
 
+## Descarga manual desde Siesa CRM
+
+El equipo sigue descargando manualmente los dos archivos desde Siesa CRM. Para preparar la información de ambos módulos, realizar una descarga en cada sección.
+
+| Sección de Siesa CRM | Acción manual | Módulo de CRM ProScience |
+| --- | --- | --- |
+| Actividades | Consultar las actividades y descargar el archivo correspondiente. | Gestiones |
+| Cotizaciones | Consultar las cotizaciones y descargar el archivo correspondiente. | Cotizaciones |
+
+El frontend consulta los datos mediante la API. Queda por documentar cómo se procesan los archivos descargados para que la API pueda ofrecer esos datos.
+
 ## Primer recorrido
 
 Desde [Inicio](../src/app/features/home.ts) abre cada módulo. El logotipo vuelve al inicio. Ambas listas comienzan en el mes del navegador, ordenadas por fecha de creación descendente. Las tarjetas resumen todas las filas filtradas, aunque la tabla solo muestre 25 por página.
