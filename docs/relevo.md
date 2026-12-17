@@ -19,20 +19,21 @@ Los tiempos corresponden al proceso completo. Varían según lo que tarde Siesa 
 
 ### Preparación manual
 
-1. Descargar un archivo de Excel (`.xlsx`) desde cada sección de Siesa CRM.
-2. Verificar que el nombre de cada archivo comience con el prefijo correspondiente. Conservar la extensión `.xlsx`.
-3. Subir ambos archivos a la carpeta privada **CRM** de OneDrive. Para que estén disponibles en la ejecución del día, comprobar antes de las 8:00 a. m. que ambos aparezcan en OneDrive y que la carga haya terminado.
+1. En **Actividades** y **Cotizaciones** de Siesa CRM, seleccionar el mismo rango de fechas, desde el primer día hasta el último día del mes en curso. Por ejemplo, si la consulta se hace el 17 de diciembre, elegir del **1 al 31 de diciembre** en ambas secciones. Al cambiar de mes, actualizar ambos límites.
+2. Descargar un archivo de Excel (`.xlsx`) por sección. Mantener los nombres de los archivos existentes en OneDrive y verificar los prefijos de la tabla.
+3. Subir los dos archivos a la carpeta privada **CRM** de OneDrive y elegir **Reemplazar** para cada uno. Así se actualizan los mismos dos archivos en cada carga, sin crear copias diarias.
+4. Antes de las 8:00 a. m., comprobar que ambas cargas hayan terminado y que la fecha de modificación de cada archivo corresponda a la última carga.
 
 | Sección de Siesa CRM | Prefijo del nombre | Módulo de CRM ProScience |
 | --- | --- | --- |
 | Actividades | `ges` | Gestiones |
 | Cotizaciones | `cot` | Cotizaciones |
 
-### Lectura automática
+### Procesamiento automático en el backend del CRM
 
-Todos los días a las **8:00 a. m.**, el programa recorre las filas y columnas de los archivos de la carpeta **CRM**. Esta hora corresponde al inicio programado de la lectura. La hora en que los datos quedan visibles en el frontend depende de que termine el procesamiento.
+Todos los días a las **8:00 a. m.**, el **backend del CRM** recorre las filas y columnas de los archivos de la carpeta **CRM**. Esta hora corresponde al inicio programado de la lectura. La hora en que los datos quedan visibles en el frontend depende de que termine el procesamiento.
 
-El frontend consulta los datos mediante la API. Si falta información de un módulo, revisar primero la carpeta privada, la extensión, el prefijo y la hora de carga del archivo correspondiente. Después, verificar el resultado del proceso programado y la respuesta de la API.
+El frontend consulta los datos mediante la API. Si falta información de un módulo, revisar primero el rango mensual en Siesa, la carpeta privada, la extensión, el prefijo y la hora de carga del archivo correspondiente. Después, verificar el resultado del proceso programado y la respuesta de la API.
 
 ## Primer recorrido
 
@@ -140,6 +141,6 @@ Ambas vistas comparan los primeros diez caracteres de `fechaCreacion` con los l�
 ## Datos operativos por confirmar en el relevo
 
 - Entorno de producción, responsable de publicación, versión estable y procedimiento de reversión.
-- Criterio de selección cuando hay varios archivos con el mismo prefijo, manejo de cargas posteriores a las 8:00 a. m. y ubicación del registro de ejecución.
+- Manejo de cargas posteriores a las 8:00 a. m. y ubicación del registro de ejecución.
 - Repositorio del backend, URL de pruebas y responsable de accesos.
 - Responsable de Power BI, frecuencia efectiva de actualización y definición comercial de Payland. La portada anuncia actualización diaria, pero el frontend no programa esa tarea.
