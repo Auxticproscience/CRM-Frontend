@@ -2,6 +2,19 @@
 
 El equipo comercial puede consultar actividades, comparar resultados con metas, revisar cotizaciones vinculadas a pedidos ERP y abrir un reporte de Power BI. Las consultas de Angular son de lectura. La creación de los registros, la sincronización con el ERP y la actualización del informe quedan fuera de este repositorio.
 
+## Necesidad empresarial y tiempo ahorrado
+
+Antes de implementar el programa, el equipo consultaba Siesa CRM, descargaba los archivos de gestiones y cotizaciones y organizaba manualmente la información en cuadros de Excel. El proyecto surgió para reducir el tiempo que tomaba preparar esa información para el seguimiento comercial.
+
+| Preparación de gestiones y cotizaciones | Tiempo aproximado por ejecución |
+| --- | ---: |
+| Proceso manual con Siesa CRM y Excel | 30 a 40 minutos |
+| Proceso con el programa | 3 a 5 minutos |
+
+Según los tiempos reportados por el equipo, el ahorro estimado es de **25 a 37 minutos por ejecución**. El extremo inferior compara 30 minutos con 5 y el superior compara 40 con 3.
+
+Los tiempos corresponden al proceso completo. Varían según lo que tarde Siesa CRM en responder las consultas y descargar ambos archivos. Si el proceso se demora, conviene medir por separado las consultas, la descarga de cada archivo y la consulta de los datos en el frontend para identificar dónde se concentra la espera.
+
 ## Primer recorrido
 
 Desde [Inicio](../src/app/features/home.ts) abre cada módulo. El logotipo vuelve al inicio. Ambas listas comienzan en el mes del navegador, ordenadas por fecha de creación descendente. Las tarjetas resumen todas las filas filtradas, aunque la tabla solo muestre 25 por página.
